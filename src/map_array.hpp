@@ -14,7 +14,7 @@ public:
     public:
         // Iterator traits:
         using iterator_category = std::random_access_iterator_tag;
-        using value_type = std::pair<Key, Value>
+        using value_type = std::pair<Key, Value>;
         using difference_type = std::ptrdiff_t;
         using pointer = value_type*;
         using reference = value_type&;
