@@ -24,13 +24,29 @@ public:
         using pointer = T*;
         using reference = T&;
 
-        explicit ListIterator(std::shared_ptr<ListNode> ptr = nullptr);
+        explicit ListIterator(std::shared_ptr<ListNode> ptr = nullptr) : ptr{ptr}
+        {}
 
-        ListIterator& operator++(); // pre-increment
-        ListIterator operator++(int); // post-increment
+        ListIterator& operator++() // pre-increment 
+        {
+            ptr = ptr->next;
+            return *this;
+        }
+        
+        ListIterator operator++(int) // post-increment
+        {
+            ListIterator temp = *this;
+            ++(*this);
+            return temp;
+        }
+        
+        T& operator*() const {
+            return ptr->data;
+        }
 
-        T& operator*() const;
-        T* operaotr->() const;
+        T* operator->() const {
+            return &ptr->data;
+        }
 
         bool operator==(const ListIterator& other) const = default;
     private:
@@ -46,17 +62,35 @@ public:
 
     // construct from any input range, inserting each element
     template<std::ranges::input_range Rng>
-    explicit SetList(Rng&& rng);
+    explicit SetList(Rng&& rng) {
+        for (auto&& value : rng) {
+            insert(value);
+        }
+    }
 
-    ListIterator begin();
-    ListIterator end();
+    ListIterator begin() {
+        return ListIterator{head};
+    }
+    ListIterator end() {
+        return ListIterator{};
+    }
 
     // true if value is in this SetList
-    bool contains(const T& value);
+    bool contains(const T& value) {
+        return std::find(begin(), end(), value) != end();
+    }
 
     // inserts value at the front if it is not already here;
     // returns an iterator to the value
-    ListIterator insert(T value);
+    ListIterator insert(T value) {
+        auto exist = std::find(begin(), end(), value);
+        if (exist != end()) {
+            return exist;
+        }
+
+        head = std::make_shared<ListNode>(ListNode{std::move(value), head});
+        return begin();
+    }
 
 private:
     std::shared_ptr<ListNode> head = nullptr;
