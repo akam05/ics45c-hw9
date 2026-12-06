@@ -24,3 +24,10 @@ TEST(SetListTests, InsertedValuesAreFound) {
 }
 
 // ADD YOUR TESTS HERE:
+TEST(SetListTests, InsertedValueTwice) {
+    SetList<int> s;
+    s.insert(4);
+    s.insert(4);
+    EXPECT_EQ(std:distance(s.begin(), s.end()), 1);
+    EXPECT_TRUE(s.contains(10));
+}

@@ -61,7 +61,7 @@ void output_word_counts(MapArray<string, int>& word_counts, ostream& output) {
         [&output](const auto& entry) {
             output << entry.first << " " << entry.second << '\n';
         }
-    };
+    );
 }
 
 int main() {
