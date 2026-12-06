@@ -62,7 +62,7 @@ public:
             it -= d;
             return it;
         }
-        friend difference_type operator-(difference_type lhs, difference_type rhs) {
+        friend difference_type operator-(ArrayIterator lhs, ArrayIterator rhs) {
             return lhs.ptr - rhs.ptr;
         }
 
@@ -78,7 +78,7 @@ public:
             return ptr[d];
         }
     private:
-        std::pair<Key, Value>* ptr:
+        std::pair<Key, Value>* ptr;
     };
 
     // Container traits:
@@ -95,7 +95,21 @@ public:
 
     // returns a reference to the value for key, inserting a
     // value-itialized value in sorted position if the key is not here yet
-    Value& operator[](const Key& key);
+    Value& operator[](const Key& key) {
+        auto pos = data.begin();
+
+        while (pos != data.end() && pos->first < key) {
+            ++pos;
+        }
+
+        if (pos == data.end() || key < pos->first) {
+            pos = data.insert(
+                pos, 
+                std::pair<Key, Value>{key, Value{}}
+            );
+        }
+        return pos->second;
+    }
 private:
     std::vector<std::pair<Key, Value>> data;
 };
