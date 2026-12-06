@@ -19,7 +19,8 @@ public:
         using pointer = value_type*;
         using reference = value_type&;
 
-        explicit ArrayIterator(std::pair<Key, Value>* ptr = nullptr);
+        explicit ArrayIterator(std::pair<Key, Value>* ptr = nullptr) : ptr{ptr}
+        {}
 
         ArrayIterator& operator++();
         ArrayIterator& operator--();
