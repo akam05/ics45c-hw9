@@ -22,24 +22,61 @@ public:
         explicit ArrayIterator(std::pair<Key, Value>* ptr = nullptr) : ptr{ptr}
         {}
 
-        ArrayIterator& operator++();
-        ArrayIterator& operator--();
-        ArrayIterator operator++(int);
-        ArrayIterator operator--(int);
+        ArrayIterator& operator++() {
+            ++ptr;
+            return *this;
+        }
+        ArrayIterator& operator--() {
+            --ptr;
+            return *this;
+        }
+        ArrayIterator operator++(int) {
+            ArrayIterator temp = *this;
+            ++(*this);
+            return temp;
+        }
+        ArrayIterator operator--(int) {
+            ArrayIterator temp = *this;
+            --(*this);
+            return temp;
+        }
 
-        ArrayIterator& operator+=(difference_type d);
-        ArrayIterator& operator-=(difference_type d);
+        ArrayIterator& operator+=(difference_type d) {
+            ptr += d;
+            return *this;
+        }
+        ArrayIterator& operator-=(difference_type d) {
+            ptr -=d;
+            return *this;
+        }
 
-        friend ArrayIterator operator+(ArrayIterator it, difference_type d);
-        friend ArrayIterator operator+(difference_type d, ArrayIterator it);
-        friend ArrayIterator operator-(ArrayIterator it, difference_type d);
-        friend ArrayIterator operator-(difference_type lhs, ArrayIterator rhs);
+        friend ArrayIterator operator+(ArrayIterator it, difference_type d) {
+            it += d;
+            return it;
+        }
+        friend ArrayIterator operator+(difference_type d, ArrayIterator it) {
+            it += d;
+            return it;
+        }
+        friend ArrayIterator operator-(ArrayIterator it, difference_type d) {
+            it -= d;
+            return it;
+        }
+        friend difference_type operator-(difference_type lhs, difference_type rhs) {
+            return lhs.ptr - rhs.ptr;
+        }
 
         auto operator<=>(const ArrayIterator& other) const = default;
 
-        std::pair<Key, Value>& operator*() const;
-        std::pair<Key, Value>* operator->() const;
-        std::pair<Key, Value>& operator[](difference_type d) const;
+        std::pair<Key, Value>& operator*() const {
+            return *ptr;
+        }
+        std::pair<Key, Value>* operator->() const {
+            return ptr;
+        }
+        std::pair<Key, Value>& operator[](difference_type d) const {
+            return ptr[d];
+        }
     private:
         std::pair<Key, Value>* ptr:
     };
@@ -49,8 +86,12 @@ public:
     using iterator = ArrayIterator;
     // Normally there would also be a const_iterator
 
-    ArrayIterator begin();
-    ArrayIterator end();
+    ArrayIterator begin() {
+        return ArrayIterator{data.data()};
+    }
+    ArrayIterator end() {
+        return ArrayIterator{data.data() + data.size()};
+    }
 
     // returns a reference to the value for key, inserting a
     // value-itialized value in sorted position if the key is not here yet
