@@ -26,8 +26,21 @@ TEST(SetListTests, InsertedValuesAreFound) {
 // ADD YOUR TESTS HERE:
 TEST(SetListTests, InsertedValueTwice) {
     SetList<int> s;
-    s.insert(4);
-    s.insert(4);
+    s.insert(1);
+    s.insert(1);
+    auto it = s.insert(1);
+    EXPECT_EQ(*it, 1);
+    
     EXPECT_EQ(std::distance(s.begin(), s.end()), 1);
-    EXPECT_TRUE(s.contains(4));
+    EXPECT_TRUE(s.contains(1));
+}
+
+TEST(SetListTests, OtherThanInt) {
+    SetList<std::string> s;
+    s.insert("aello");
+    s.insert("bello");
+    s.insert("cello");
+    s.insert("cello");
+    EXPECT_TRUE(s.contains("bello"));
+    EXPECT_EQ(std::distance(s.begin(), s.end()), 3);
 }
